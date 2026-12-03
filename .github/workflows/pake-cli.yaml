@@ -169,7 +169,6 @@ jobs:
           if [ "$INPUT_MULTI_ARCH" == "true" ]; then
             ARGS+=("--multi-arch")
           fi
-          $args += "--identifier cn.jingbian.jiuzhu"
           $args += "--title 靖边e融救助"
           $args += "--installer-language zh-CN"
           if [ -n "$INPUT_TARGETS" ] && [ "$RUNNER_OS" == "Linux" ]; then
@@ -232,7 +231,6 @@ jobs:
           if ($env:INPUT_MULTI_ARCH -eq "true") {
             $args += "--multi-arch"
           }
-          $args += "--identifier cn.jingbian.jiuzhu"
           $args += "--title 靖边e融救助"
           $args += "--installer-language zh-CN"
           Write-Host "Running: node dist/cli.js $($args -join ' ')"
