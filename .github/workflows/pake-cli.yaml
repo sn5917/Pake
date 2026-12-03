@@ -169,8 +169,6 @@ jobs:
           if [ "$INPUT_MULTI_ARCH" == "true" ]; then
             ARGS+=("--multi-arch")
           fi
-          
-          $args += "--installer-language zh-CN"
           if [ -n "$INPUT_TARGETS" ] && [ "$RUNNER_OS" == "Linux" ]; then
             ARGS+=("--targets" "$INPUT_TARGETS")
           fi
@@ -232,7 +230,6 @@ jobs:
             $args += "--multi-arch"
           }
           
-          $args += "--installer-language zh-CN"
           Write-Host "Running: node dist/cli.js $($args -join ' ')"
           node dist/cli.js @args
 
