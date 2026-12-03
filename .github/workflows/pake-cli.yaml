@@ -110,12 +110,12 @@ jobs:
           # 替换 crates 镜像
           mkdir -p ~/.cargo
           cat > ~/.cargo/config.toml <<'EOF'
-[source.crates-io]
-registry = "https://github.com/rust-lang/crates.io-index"
-replace-with = 'rsproxy'
-[source.rsproxy]
-registry = "https://rsproxy.cn/crates.io-index"
-EOF
+          [source.crates-io]
+          registry = "https://github.com/rust-lang/crates.io-index"
+          replace-with = 'rsproxy'
+          [source.rsproxy]
+          registry = "https://rsproxy.cn/crates.io-index"
+          EOF
       - name: Build CLI
         run: pnpm run cli:build
 
