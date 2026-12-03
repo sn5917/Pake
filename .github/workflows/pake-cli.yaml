@@ -169,7 +169,7 @@ jobs:
           if [ "$INPUT_MULTI_ARCH" == "true" ]; then
             ARGS+=("--multi-arch")
           fi
-          $args += "--title 靖边e融救助"
+          
           $args += "--installer-language zh-CN"
           if [ -n "$INPUT_TARGETS" ] && [ "$RUNNER_OS" == "Linux" ]; then
             ARGS+=("--targets" "$INPUT_TARGETS")
@@ -231,7 +231,7 @@ jobs:
           if ($env:INPUT_MULTI_ARCH -eq "true") {
             $args += "--multi-arch"
           }
-          $args += "--title 靖边e融救助"
+          
           $args += "--installer-language zh-CN"
           Write-Host "Running: node dist/cli.js $($args -join ' ')"
           node dist/cli.js @args
