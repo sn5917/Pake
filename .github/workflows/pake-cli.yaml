@@ -101,21 +101,6 @@ jobs:
             libayatana-appindicator3-dev \
             librsvg2-dev \
             patchelf
-      - name: Install Rust
-        if: runner.os == 'Linux'
-        run: |
-          curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
-          source "$HOME/.cargo/env"
-          rustup default stable
-          # 替换 crates 镜像
-          mkdir -p ~/.cargo
-          cat > ~/.cargo/config.toml <<'EOF'
-          [source.crates-io]
-          registry = "https://github.com/rust-lang/crates.io-index"
-          replace-with = 'rsproxy'
-          [source.rsproxy]
-          registry = "https://rsproxy.cn/crates.io-index"
-          EOF
       - name: Build CLI
         run: pnpm run cli:build
 
